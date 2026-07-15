@@ -30,7 +30,11 @@ namespace RequiemExperience
 
         public static void RunPatch(IPatcherState<ISkyrimMod, ISkyrimModGetter> state)
         {
-            bool patched = false;
+            // These patchers also perform side effects (writing debug/ini/csv files under
+            // state.DataFolderPath) independent of their returned bool, so they always run.
+            QuestPatcher.RunPatch(state, Settings);
+            RacePatcher.RunPatch(state, Settings);
+            SkillPatcher.RunPatch(state, Settings);
 
             // Add new game setting to patch: "fXPLevelUpBase"
             state.PatchMod.GameSettings.Add(new GameSettingFloat(state.PatchMod.GetNextFormKey(), state.PatchMod.SkyrimRelease)
@@ -38,14 +42,6 @@ namespace RequiemExperience
             // Add new game setting to patch: "fXPLevelUpMult"
             state.PatchMod.GameSettings.Add(new GameSettingFloat(state.PatchMod.GetNextFormKey(), state.PatchMod.SkyrimRelease)
                 { EditorID = "fXPLevelUpMult", Data = Settings.General.LevelUpXPMult });
-
-            patched |= QuestPatcher.RunPatch(state, Settings);
-            patched |= RacePatcher.RunPatch(state, Settings);
-            patched |= SkillPatcher.RunPatch(state, Settings);
-            if(!patched)
-            {
-                state.PatchMod.Clear();
-            }
 
             string rewardINI = state.ExtraSettingsDataPath + @"\Reward_Experience.ini";
             string unlvldINI = state.ExtraSettingsDataPath + @"\True_Experience.ini";
