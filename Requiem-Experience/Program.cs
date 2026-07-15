@@ -14,7 +14,6 @@ using System.Runtime.Versioning;
 namespace RequiemExperience
 {
     [SupportedOSPlatform("windows7.0")]
-    [SupportedOSPlatform("windows10")]
     public class Program
     {
         static Lazy<Settings> _LazySettings = null!;

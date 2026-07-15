@@ -11,7 +11,6 @@ using System.Threading.Tasks;
 namespace RequiemExperience
 {
     [SupportedOSPlatform("windows7.0")]
-    [SupportedOSPlatform("windows10")]
     class SkillPatcher
     {
         private static readonly HashSet<string> skills = new();
